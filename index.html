@@ -86,6 +86,21 @@ textarea{min-height:90px}
 .nbox input:focus{outline:none;border-bottom-color:var(--acc)}
 .nbox span{font:600 18px "Barlow Condensed",sans-serif;color:var(--mute)}
 .moy{display:inline-flex;gap:6px;align-items:baseline;margin-top:6px;font-size:13px;color:var(--mute)}
+.pm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0}
+.pmb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pmb h4{margin:0 0 6px;font:700 18px/1.1 "Barlow Condensed",sans-serif}
+.pmb ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.pmb li{display:flex;align-items:flex-start;gap:8px;font-size:15px}
+.sg{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:700;color:#fff;line-height:1}
+.sg.p{background:#2e8b57}.sg.m{background:#c0392b}
+.pmb li span.t{flex:1;padding-top:1px}
+.rm{flex:none;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;width:32px;height:28px}
+.pmb .add2{display:flex;gap:6px}
+.pmb .add2 input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.pmb .add2 button{flex:none;width:44px;min-height:44px;border-radius:10px;border:0;color:#fff;font:700 22px/1 Inter,sans-serif}
+.pmb .add2 .bp{background:#2e8b57}.pmb .add2 .bm{background:#c0392b}
+.pmc{display:inline-flex;gap:6px;margin-left:8px;font-size:13px;font-weight:600}
+.pmc .p{color:#2e8b57}.pmc .m{color:#c0392b}
 .moy b{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--ink);background:light-dark(#fde6d9,#4a2c1d);padding:3px 8px;border-radius:6px}
 a{color:var(--acc);font-weight:600}
 .x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:2;height:0}
@@ -186,6 +201,9 @@ const edit=(id,data,ok)=>mutate(list=>{const d=list.find(x=>x.id===id);if(!d)ret
 
 const house=c=>`<svg class="h" viewBox="0 0 160 100" aria-hidden="true"><path d="M40 52 80 24l40 28v38H40z" style="fill:light-dark(#f6f3ec,#3d4652)"/><path d="M34 54 80 20l46 34" fill="none" stroke="#26303b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="62" width="20" height="28" rx="2" fill="${c}"/><rect x="50" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="97" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="30" y="90" width="100" height="3" rx="1.5" fill="#26303b" opacity=".35"/></svg>`;
 const tag=(k,l,pal)=>l?`<span class="tag" style="background:${pal[l]};color:${darkTxt.has(pal[l])?"#1d242c":"#fff"}">${k} ${l}</span>`:"";
+const PERS=[["mathieu","Mathieu"],["coline","Coline"]];
+const lst=(d,k)=>Array.isArray(d[k])?d[k].filter(x=>typeof x==="string"):[];
+const pmCount=d=>{let p=0,m=0;PERS.forEach(([k])=>{p+=lst(d,"plus_"+k).length;m+=lst(d,"moins_"+k).length});return p+m?`<span class="pmc"><span class="p">+${p}</span><span class="m">−${m}</span></span>`:""};
 const moy=d=>{const v=[d.note_mathieu,d.note_coline].filter(x=>num(x)!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
 const fmtN=n=>(Math.round(n*10)/10).toLocaleString("fr-FR");
 const m2=d=>num(d.prix)&&num(d.surface)?Math.round(d.prix/d.surface):null;
@@ -206,7 +224,7 @@ function card(d){
   <button class="card open" data-open="${esc(d.id)}"><span class="body"><span class="price">${esc(fmtE(d.prix))||"Prix ?"}${pm?`<small>${pm.toLocaleString("fr-FR")} €/m²</small>`:""}</span>
   <span class="where">${esc(d.ville||d.titre||host(d.url))}</span><span class="facts">${esc(facts(d))}</span>
   ${num(d.prix_precedent)&&num(d.prix)&&d.prix<d.prix_precedent?`<span class="pill">Baisse de prix</span>`:""}${d.statut_annonce&&d.statut_annonce!=="En ligne"?`<span class="pill err">${esc(d.statut_annonce)}</span>`:""}
-  ${moy(d)!=null?`<span class="moy"><b>${fmtN(moy(d))}/20</b>${[["Mathieu",d.note_mathieu],["Coline",d.note_coline]].filter(x=>num(x[1])!=null).map(x=>esc(x[0])+" "+fmtN(x[1])).join(" · ")}</span>`:""}</span></button>${mv}</div>`;
+  ${moy(d)!=null?`<span class="moy"><b>${fmtN(moy(d))}/20</b>${[["Mathieu",d.note_mathieu],["Coline",d.note_coline]].filter(x=>num(x[1])!=null).map(x=>esc(x[0])+" "+fmtN(x[1])).join(" · ")}${pmCount(d)}</span>`:(pmCount(d)?`<span class="moy">${pmCount(d)}</span>`:"")}</span></button>${mv}</div>`;
 }
 
 function sorted(list){
@@ -249,6 +267,7 @@ function detail(id,keep){
   <div class="sec"><h3>Notre avis</h3>
    <div class="notes">${[["mathieu","Note de Mathieu"],["coline","Note de Coline"]].map(([k,t])=>`<div class="nbox"><label for="n_${k}">${t}</label><div><input id="n_${k}" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="${num(d["note_"+k])??""}" placeholder="–"><span>/ 20</span></div></div>`).join("")}</div>
    ${moy(d)!=null?`<p class="moy">Moyenne du couple <b>${fmtN(moy(d))}/20</b></p>`:""}
+   <div class="pm">${PERS.map(([k,t])=>{const P=lst(d,"plus_"+k),M=lst(d,"moins_"+k);return `<div class="pmb"><h4>${t}</h4><ul>${P.map((x,j)=>`<li><span class="sg p" aria-label="Plus">+</span><span class="t">${esc(x)}</span><button class="rm" data-rm="plus_${k}" data-j="${j}" aria-label="Retirer">×</button></li>`).join("")}${M.map((x,j)=>`<li><span class="sg m" aria-label="Moins">−</span><span class="t">${esc(x)}</span><button class="rm" data-rm="moins_${k}" data-j="${j}" aria-label="Retirer">×</button></li>`).join("")}</ul><div class="add2"><input id="pm_${k}" placeholder="Ex. le prix, le jardin…" maxlength="80" aria-label="Plus ou moins de ${t}"><button class="bp" data-add="plus_${k}" aria-label="Ajouter un plus">+</button><button class="bm" data-add="moins_${k}" aria-label="Ajouter un moins">−</button></div></div>`}).join("")}</div>
    <textarea id="nt" placeholder="Remarques après visite, travaux à prévoir…">${esc(d.note||"")}</textarea>
    <div class="row" style="margin-top:8px"><button class="btn" id="svn">Enregistrer les notes</button></div>
   </div>
@@ -298,6 +317,12 @@ $("#ov").addEventListener("click",async e=>{
   if(e.target.id==="svs"){store.set("annonces_repo",$("#rp").value.trim());store.set("annonces_token",$("#tk").value.trim());closeD();$("#m").textContent="Réglages enregistrés.";load();return}
   if(e.target.id==="rmtk"){store.set("annonces_token","");$("#tk").value="";render();return}
   const d=items.find(x=>x.id===openId);if(!d)return;
+  const ad=e.target.closest("[data-add]");
+  if(ad){const f=ad.dataset.add,k=f.split("_")[1],inp=$("#pm_"+k),txt=inp.value.trim().slice(0,80);if(!txt){inp.focus();return}
+    if(await mutate(list=>{const x=list.find(y=>y.id===d.id);if(!x)return false;x[f]=lst(x,f).concat(txt)},{commit:"Plus/moins ajouté",ok:(f.startsWith("plus")?"Plus":"Moins")+" ajouté."}))detail(d.id,true);return}
+  const rm=e.target.closest("[data-rm]");
+  if(rm){const f=rm.dataset.rm,txt=lst(d,f)[+rm.dataset.j];
+    if(await mutate(list=>{const x=list.find(y=>y.id===d.id);if(!x)return false;const a=lst(x,f),i=a.indexOf(txt);if(i<0)return false;a.splice(i,1);x[f]=a},{commit:"Plus/moins retiré",ok:"Retiré."}))detail(d.id,true);return}
   if(e.target.id==="svn"){const v=k=>{const x=$("#n_"+k).value.replace(",",".").trim();if(x==='')return null;const n=Math.round(parseFloat(x)*2)/2;return isFinite(n)?Math.min(20,Math.max(0,n)):null};const nm=v("mathieu"),nc=v("coline");edit(d.id,{note:$("#nt").value,note_mathieu:nm,note_coline:nc},"Notes enregistrées.");return}
   if(e.target.id==="re"){edit(d.id,{etat:"attente"},"Elle sera relue au prochain passage.");return}
   if(e.target.id==="del"){
@@ -306,6 +331,7 @@ $("#ov").addEventListener("click",async e=>{
   }
 });
 $("#ov").addEventListener("change",e=>{const d=items.find(x=>x.id===openId);if(d&&e.target.id==="cs")edit(d.id,{colonne:e.target.value})});
+$("#ov").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("pm_")){e.preventDefault();const b=e.target.parentElement.querySelector(".bp");if(b)b.click()}});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeD();
   if(openId&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="INPUT")step($("#sh .gw"),e.key==="ArrowLeft"?-1:1);
