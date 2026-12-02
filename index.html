@@ -78,8 +78,15 @@ textarea,.field{width:100%;border-radius:10px;border:1px solid var(--line);backg
 textarea{min-height:90px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
-.starb{width:40px;height:44px;border:0;background:none;font-size:24px;color:var(--line)}
-.starb.on{color:var(--acc)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.nbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nbox label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.nbox div{display:flex;align-items:baseline;gap:4px}
+.nbox input{width:5.2ch;font:700 30px/1.1 "Barlow Condensed",sans-serif;border:0;border-bottom:2px solid var(--line);background:transparent;padding:2px 0;text-align:right}
+.nbox input:focus{outline:none;border-bottom-color:var(--acc)}
+.nbox span{font:600 18px "Barlow Condensed",sans-serif;color:var(--mute)}
+.moy{display:inline-flex;gap:6px;align-items:baseline;margin-top:6px;font-size:13px;color:var(--mute)}
+.moy b{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--ink);background:light-dark(#fde6d9,#4a2c1d);padding:3px 8px;border-radius:6px}
 a{color:var(--acc);font-weight:600}
 .x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:2;height:0}
 .x button{width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px}
@@ -101,10 +108,10 @@ a{color:var(--acc);font-weight:600}
 <div class="bar">
   <label for="so">Trier</label>
   <select id="so">
+    <option value="note">Meilleure note</option>
     <option value="ajoute">Plus récentes</option>
     <option value="prix">Prix croissant</option>
     <option value="m2">Prix au m² croissant</option>
-    <option value="coeur">Coups de cœur</option>
   </select>
   <span id="st">Chargement…</span>
 </div>
@@ -179,6 +186,8 @@ const edit=(id,data,ok)=>mutate(list=>{const d=list.find(x=>x.id===id);if(!d)ret
 
 const house=c=>`<svg class="h" viewBox="0 0 160 100" aria-hidden="true"><path d="M40 52 80 24l40 28v38H40z" style="fill:light-dark(#f6f3ec,#3d4652)"/><path d="M34 54 80 20l46 34" fill="none" stroke="#26303b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="62" width="20" height="28" rx="2" fill="${c}"/><rect x="50" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="97" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="30" y="90" width="100" height="3" rx="1.5" fill="#26303b" opacity=".35"/></svg>`;
 const tag=(k,l,pal)=>l?`<span class="tag" style="background:${pal[l]};color:${darkTxt.has(pal[l])?"#1d242c":"#fff"}">${k} ${l}</span>`:"";
+const moy=d=>{const v=[d.note_mathieu,d.note_coline].filter(x=>num(x)!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const fmtN=n=>(Math.round(n*10)/10).toLocaleString("fr-FR");
 const m2=d=>num(d.prix)&&num(d.surface)?Math.round(d.prix/d.surface):null;
 const facts=d=>[num(d.surface)&&d.surface+" m²",num(d.terrain)&&"terrain "+d.terrain.toLocaleString("fr-FR")+" m²",num(d.pieces)&&d.pieces+" p.",num(d.chambres)&&d.chambres+" ch."].filter(Boolean).join(" · ");
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
@@ -197,12 +206,12 @@ function card(d){
   <button class="card open" data-open="${esc(d.id)}"><span class="body"><span class="price">${esc(fmtE(d.prix))||"Prix ?"}${pm?`<small>${pm.toLocaleString("fr-FR")} €/m²</small>`:""}</span>
   <span class="where">${esc(d.ville||d.titre||host(d.url))}</span><span class="facts">${esc(facts(d))}</span>
   ${num(d.prix_precedent)&&num(d.prix)&&d.prix<d.prix_precedent?`<span class="pill">Baisse de prix</span>`:""}${d.statut_annonce&&d.statut_annonce!=="En ligne"?`<span class="pill err">${esc(d.statut_annonce)}</span>`:""}
-  ${s?`<span class="stars" aria-label="${s} sur 5">${"★".repeat(s)}${"☆".repeat(5-s)}</span>`:""}</span></button>${mv}</div>`;
+  ${moy(d)!=null?`<span class="moy"><b>${fmtN(moy(d))}/20</b>${[["Mathieu",d.note_mathieu],["Coline",d.note_coline]].filter(x=>num(x[1])!=null).map(x=>esc(x[0])+" "+fmtN(x[1])).join(" · ")}</span>`:""}</span></button>${mv}</div>`;
 }
 
 function sorted(list){
   const k=$("#so").value,a=[...list];
-  const by={ajoute:(x,y)=>(y.ajoute||0)-(x.ajoute||0),prix:(x,y)=>(num(x.prix)??1e12)-(num(y.prix)??1e12),m2:(x,y)=>(m2(x)??1e12)-(m2(y)??1e12),coeur:(x,y)=>(num(y.coeur)||0)-(num(x.coeur)||0)};
+  const by={ajoute:(x,y)=>(y.ajoute||0)-(x.ajoute||0),prix:(x,y)=>(num(x.prix)??1e12)-(num(y.prix)??1e12),m2:(x,y)=>(m2(x)??1e12)-(m2(y)??1e12),note:(x,y)=>(moy(y)??-1)-(moy(x)??-1)||(y.ajoute||0)-(x.ajoute||0)};
   return a.sort(by[k]||by.ajoute);
 }
 function render(){
@@ -238,9 +247,10 @@ function detail(id,keep){
   ${pf.length?`<div class="sec"><h3>Points clés</h3><ul>${pf.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
   ${d.etat==="erreur"&&d.erreur?`<div class="sec note">${esc(d.erreur)}</div>`:""}
   <div class="sec"><h3>Notre avis</h3>
-   <div class="row" role="group" aria-label="Coup de cœur">${[1,2,3,4,5].map(n=>`<button class="starb ${n<=s?"on":""}" data-star="${n}" aria-label="${n} sur 5">★</button>`).join("")}</div>
-   <textarea id="nt" placeholder="Nos remarques après visite, travaux à prévoir…">${esc(d.note||"")}</textarea>
-   <div class="row" style="margin-top:8px"><button class="btn ghost" id="svn">Enregistrer la note</button></div>
+   <div class="notes">${[["mathieu","Note de Mathieu"],["coline","Note de Coline"]].map(([k,t])=>`<div class="nbox"><label for="n_${k}">${t}</label><div><input id="n_${k}" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="${num(d["note_"+k])??""}" placeholder="–"><span>/ 20</span></div></div>`).join("")}</div>
+   ${moy(d)!=null?`<p class="moy">Moyenne du couple <b>${fmtN(moy(d))}/20</b></p>`:""}
+   <textarea id="nt" placeholder="Remarques après visite, travaux à prévoir…">${esc(d.note||"")}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn" id="svn">Enregistrer les notes</button></div>
   </div>
   <div class="sec"><div class="row">
    <select id="cs" aria-label="Colonne">${COLS.map(([k,t])=>`<option value="${k}" ${d.colonne===k?"selected":""}>${t}</option>`).join("")}</select>
@@ -288,9 +298,7 @@ $("#ov").addEventListener("click",async e=>{
   if(e.target.id==="svs"){store.set("annonces_repo",$("#rp").value.trim());store.set("annonces_token",$("#tk").value.trim());closeD();$("#m").textContent="Réglages enregistrés.";load();return}
   if(e.target.id==="rmtk"){store.set("annonces_token","");$("#tk").value="";render();return}
   const d=items.find(x=>x.id===openId);if(!d)return;
-  const st=e.target.closest("[data-star]");
-  if(st){const n=+st.dataset.star;edit(d.id,{coeur:n===d.coeur?0:n});return}
-  if(e.target.id==="svn"){edit(d.id,{note:$("#nt").value},"Note enregistrée.");return}
+  if(e.target.id==="svn"){const v=k=>{const x=$("#n_"+k).value.replace(",",".").trim();if(x==='')return null;const n=Math.round(parseFloat(x)*2)/2;return isFinite(n)?Math.min(20,Math.max(0,n)):null};const nm=v("mathieu"),nc=v("coline");edit(d.id,{note:$("#nt").value,note_mathieu:nm,note_coline:nc},"Notes enregistrées.");return}
   if(e.target.id==="re"){edit(d.id,{etat:"attente"},"Elle sera relue au prochain passage.");return}
   if(e.target.id==="del"){
     if(e.target.dataset.ok){if(await mutate(list=>{const i=list.findIndex(x=>x.id===d.id);if(i<0)return false;list.splice(i,1)},{commit:"Annonce supprimée",ok:"Annonce supprimée."}))closeD()}
