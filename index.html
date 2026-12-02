@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Nos annonces de maisons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efede8,#15191e);--col:light-dark(#e4e1da,#1d232a);--card:light-dark(#fff,#262d36);--ink:light-dark(#1d242c,#eef1f4);--mute:light-dark(#5d6670,#9aa5b1);--line:light-dark(#d6d2c9,#333c47);--slate:#26303b;--acc:#e0662f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--slate);color:#f4f6f8;padding:18px max(4vw,14px) 20px}
+.tt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top h1{font:700 clamp(30px,5vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0 0 14px;color:#b9c3cd;font-size:14px}
+.gear{min-height:40px;border-radius:10px;border:1px solid #ffffff40;background:transparent;color:#fff;padding:0 12px;font-size:14px;white-space:nowrap}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1 1 260px;min-height:48px;border-radius:10px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#1d242c}
+.btn{min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.danger{background:#b3261e}
+.btn:disabled{opacity:.5}
+.msg{min-height:20px;font-size:14px;color:#ffd2bd;margin-top:8px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(4vw,14px);font-size:14px;color:var(--mute)}
+.bar select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px}
+.board{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,14px) 30px}
+.colm{flex:0 0 min(86vw,300px);scroll-snap-align:start;background:var(--col);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 60px)}
+.colm h2{font:700 20px/1.1 "Barlow Condensed",sans-serif;margin:4px 4px 0;display:flex;justify-content:space-between}
+.colm h2 span{color:var(--mute);font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.empty{font-size:13px;color:var(--mute);padding:8px 4px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #0002;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.open{border:0;box-shadow:none;border-radius:0;background:transparent}
+.ph{position:relative;aspect-ratio:16/10;background:light-dark(#d9d4c9,#323a44);display:block}
+.ph svg.h{width:100%;height:100%;display:block}
+.car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block;background:light-dark(#d9d4c9,#323a44)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#000000a0;color:#fff;display:grid;place-items:center;padding:0}
+.nav svg{width:20px;height:20px}.nav.l{left:6px}.nav.r{right:6px}
+.cnt{position:absolute;right:8px;bottom:8px;background:#000000a0;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;pointer-events:none}
+.dpe{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;pointer-events:none}
+.tag{font:700 15px/1 "Barlow Condensed",sans-serif;color:#fff;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.body{display:block;padding:10px 12px 12px}
+.price{font:700 26px/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.price small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.where{display:block;font-weight:600;margin-top:2px}
+.facts{display:block;font-size:14px;color:var(--mute)}
+.stars{color:var(--acc);font-size:14px;letter-spacing:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:0 6px 6px}
+.mv{width:44px;height:40px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;color:var(--mute)}
+.mv:disabled{opacity:.25}
+.mv svg{width:22px;height:22px}
+.wait{padding:12px;font-size:14px}
+.wait b{display:block;font-size:13px;color:var(--mute);font-weight:500;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin:4px 4px 4px 0;background:light-dark(#fde6d9,#4a2c1d);color:light-dark(#9b3d12,#ffc4a6)}
+.pill.err{background:light-dark(#fbdcda,#4b1f1d);color:light-dark(#9c1f17,#ffb4ae)}
+.ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:0 0 24px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:18px}}
+.gw{position:relative;background:#111}
+.gal{height:auto}.gal img{aspect-ratio:4/3;height:auto}
+.sec{padding:14px 18px 0}
+.sec h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kv span{display:block;font-size:12px;color:var(--mute)}
+.kv b{font-weight:600}
+.sec ul{margin:0;padding-left:20px}
+textarea,.field{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px;font-size:16px}
+textarea{min-height:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.starb{width:40px;height:44px;border:0;background:none;font-size:24px;color:var(--line)}
+.starb.on{color:var(--acc)}
+a{color:var(--acc);font-weight:600}
+.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:2;height:0}
+.x button{width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px}
+.note{font-size:13px;color:var(--mute)}
+.sec ol{padding-left:20px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.open:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tt"><h1>Nos annonces de maisons</h1><button class="gear" id="gear">Réglages</button></div>
+  <p>Colle le lien d'une annonce. Elle devient une fiche complète au prochain passage quotidien.</p>
+  <form class="add" id="f">
+    <input id="u" type="url" inputmode="url" placeholder="https://www.… lien de l'annonce" aria-label="Lien de l'annonce" autocomplete="off">
+    <button class="btn" type="submit" id="addb">Ajouter</button>
+  </form>
+  <div class="msg" id="m" role="status"></div>
+</header>
+<div class="bar">
+  <label for="so">Trier</label>
+  <select id="so">
+    <option value="ajoute">Plus récentes</option>
+    <option value="prix">Prix croissant</option>
+    <option value="m2">Prix au m² croissant</option>
+    <option value="coeur">Coups de cœur</option>
+  </select>
+  <span id="st">Chargement…</span>
+</div>
+<main class="board" id="b"></main>
+<div class="ov" id="ov" aria-modal="true" role="dialog"><div class="sheet" id="sh"></div></div>
+
+<script>
+{
+const FILE="data/annonces.json";
+const COLS=[["reperee","Repérées"],["visiter","À visiter"],["visitee","Visitées"],["offre","Offre faite"],["ecartee","Écartées"]];
+const DPE={A:"#009c6d",B:"#52b153",C:"#a5cc74",D:"#f4e70f",E:"#f0b40f",F:"#eb8235",G:"#d7221f"};
+const GES={A:"#a4dbf8",B:"#8cb4d3",C:"#7792b1",D:"#636f93",E:"#4f4c76",F:"#3a2a5a",G:"#281b35"};
+const darkTxt=new Set(["#a5cc74","#f4e70f","#f0b40f","#a4dbf8","#8cb4d3"]);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:"";
+const num=v=>typeof v==="number"&&isFinite(v)?v:null;
+const fmtE=v=>num(v)==null?"":num(v).toLocaleString("fr-FR")+" €";
+const L=v=>typeof v==="string"&&/^[A-G]$/.test(v)?v:"";
+const chevL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const chevR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+
+/* Dépôt : déduit de l'adresse gengiscard.github.io/<depot>/, sinon réglages */
+function repo(){
+  const saved=store.get("annonces_repo");if(saved)return saved;
+  const h=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split("/").filter(Boolean)[0];
+  return h&&seg?h[1]+"/"+seg:"";
+}
+let items=[],sha=null,openId=null,busy=false;
+const token=()=>store.get("annonces_token");
+const api=p=>"https://api.github.com/repos/"+repo()+"/contents/"+p;
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
+
+async function load(){
+  if(!repo()){$("#st").textContent="Dépôt inconnu : ouvre les réglages.";render();return}
+  const h={Accept:"application/vnd.github+json"};if(token())h.Authorization="Bearer "+token();
+  try{
+    const r=await fetch(api(FILE)+"?t="+Date.now(),{headers:h,cache:"no-store"});
+    if(r.status===404){items=[];sha=null}
+    else if(!r.ok)throw new Error(r.status);
+    else{const j=await r.json();sha=j.sha;const d=JSON.parse(b64d(j.content));items=Array.isArray(d.annonces)?d.annonces:[]}
+    render();
+  }catch(e){$("#st").textContent="Lecture impossible ("+e.message+"). Vérifie le dépôt et le jeton.";render()}
+}
+
+/* Toute modification : on relit le fichier, on applique, on enregistre avec son sha */
+async function mutate(fn,label){
+  if(!token()){openSettings("Ajoute ton jeton GitHub pour pouvoir modifier le tableau.");return false}
+  if(busy){$("#m").textContent="Enregistrement en cours, patiente une seconde.";return false}
+  busy=true;$("#m").textContent="Enregistrement…";
+  const h={Accept:"application/vnd.github+json",Authorization:"Bearer "+token()};
+  try{
+    for(let essai=0;essai<3;essai++){
+      const r=await fetch(api(FILE)+"?t="+Date.now(),{headers:h,cache:"no-store"});
+      let list=[],cur=null;
+      if(r.ok){const j=await r.json();cur=j.sha;const d=JSON.parse(b64d(j.content));list=Array.isArray(d.annonces)?d.annonces:[]}
+      else if(r.status!==404)throw new Error("lecture "+r.status);
+      const res=fn(list);if(res===false){busy=false;$("#m").textContent=label.fail||"";items=list;sha=cur;render();return false}
+      const body={message:label.commit||"Mise à jour des annonces",content:b64e(JSON.stringify({annonces:list},null,1))};if(cur)body.sha=cur;
+      const w=await fetch(api(FILE),{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
+      if(w.ok){const j=await w.json();sha=j.content.sha;items=list;busy=false;$("#m").textContent=label.ok||"";render();return true}
+      if(w.status===401||w.status===403)throw new Error("jeton refusé");
+      if(w.status!==409&&w.status!==422)throw new Error("écriture "+w.status);
+      await new Promise(z=>setTimeout(z,600));
+    }
+    throw new Error("conflit, réessaie");
+  }catch(e){busy=false;$("#m").textContent="Échec de l'enregistrement : "+e.message;return false}
+}
+const edit=(id,data,ok)=>mutate(list=>{const d=list.find(x=>x.id===id);if(!d)return false;Object.assign(d,data)},{commit:"Annonce modifiée",ok:ok||"Enregistré.",fail:"Cette annonce n'existe plus."});
+
+const house=c=>`<svg class="h" viewBox="0 0 160 100" aria-hidden="true"><path d="M40 52 80 24l40 28v38H40z" style="fill:light-dark(#f6f3ec,#3d4652)"/><path d="M34 54 80 20l46 34" fill="none" stroke="#26303b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="62" width="20" height="28" rx="2" fill="${c}"/><rect x="50" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="97" y="60" width="13" height="12" rx="2" fill="#26303b" opacity=".5"/><rect x="30" y="90" width="100" height="3" rx="1.5" fill="#26303b" opacity=".35"/></svg>`;
+const tag=(k,l,pal)=>l?`<span class="tag" style="background:${pal[l]};color:${darkTxt.has(pal[l])?"#1d242c":"#fff"}">${k} ${l}</span>`:"";
+const m2=d=>num(d.prix)&&num(d.surface)?Math.round(d.prix/d.surface):null;
+const facts=d=>[num(d.surface)&&d.surface+" m²",num(d.terrain)&&"terrain "+d.terrain.toLocaleString("fr-FR")+" m²",num(d.pieces)&&d.pieces+" p.",num(d.chambres)&&d.chambres+" ch."].filter(Boolean).join(" · ");
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+const photos=d=>(Array.isArray(d.photos_src)?d.photos_src:[]).map(safeUrl).filter(Boolean);
+const gallery=(ph,id,cls)=>`<div class="car ${cls||""}" ${id?`data-open="${esc(id)}"`:""}>${ph.map((p,k)=>`<img src="${esc(p)}" alt="Photo ${k+1}" referrerpolicy="no-referrer" ${k>0?'loading="lazy"':""} onerror="this.style.opacity=.15">`).join("")}</div>${ph.length>1?`<button class="nav l" data-car="-1" aria-label="Photo précédente">${chevL}</button><button class="nav r" data-car="1" aria-label="Photo suivante">${chevR}</button><span class="cnt">1 / ${ph.length}</span>`:""}`;
+
+function card(d){
+  const ci=COLS.findIndex(c=>c[0]===d.colonne),i=ci<0?0:ci;
+  const mv=`<div class="foot"><button class="mv" data-mv="-1" data-id="${esc(d.id)}" aria-label="Colonne précédente" ${i===0?"disabled":""}>${chevL}</button><button class="mv" data-mv="1" data-id="${esc(d.id)}" aria-label="Colonne suivante" ${i===COLS.length-1?"disabled":""}>${chevR}</button></div>`;
+  if(d.etat!=="pret"){
+    const err=d.etat==="erreur";
+    return `<div class="card"><button class="card open" data-open="${esc(d.id)}"><div class="wait"><span class="pill ${err?"err":""}">${err?"Lecture impossible":"En attente du passage quotidien"}</span><b>${esc(host(d.url))}</b>${err&&d.erreur?`<div class="note">${esc(d.erreur)}</div>`:""}</div></button>${mv}</div>`;
+  }
+  const c=DPE[L(d.dpe)]||"#8a949e",s=num(d.coeur)||0,pm=m2(d),ph=photos(d);
+  return `<div class="card"><div class="ph">${ph.length?gallery(ph,d.id):`<div data-open="${esc(d.id)}" style="height:100%">${house(c)}</div>`}<span class="dpe">${tag("DPE",L(d.dpe),DPE)}${tag("GES",L(d.ges),GES)}</span></div>
+  <button class="card open" data-open="${esc(d.id)}"><span class="body"><span class="price">${esc(fmtE(d.prix))||"Prix ?"}${pm?`<small>${pm.toLocaleString("fr-FR")} €/m²</small>`:""}</span>
+  <span class="where">${esc(d.ville||d.titre||host(d.url))}</span><span class="facts">${esc(facts(d))}</span>
+  ${num(d.prix_precedent)&&num(d.prix)&&d.prix<d.prix_precedent?`<span class="pill">Baisse de prix</span>`:""}${d.statut_annonce&&d.statut_annonce!=="En ligne"?`<span class="pill err">${esc(d.statut_annonce)}</span>`:""}
+  ${s?`<span class="stars" aria-label="${s} sur 5">${"★".repeat(s)}${"☆".repeat(5-s)}</span>`:""}</span></button>${mv}</div>`;
+}
+
+function sorted(list){
+  const k=$("#so").value,a=[...list];
+  const by={ajoute:(x,y)=>(y.ajoute||0)-(x.ajoute||0),prix:(x,y)=>(num(x.prix)??1e12)-(num(y.prix)??1e12),m2:(x,y)=>(m2(x)??1e12)-(m2(y)??1e12),coeur:(x,y)=>(num(y.coeur)||0)-(num(x.coeur)||0)};
+  return a.sort(by[k]||by.ajoute);
+}
+function render(){
+  $("#b").innerHTML=COLS.map(([k,t])=>{
+    const l=sorted(items.filter(d=>(COLS.some(c=>c[0]===d.colonne)?d.colonne:"reperee")===k));
+    return `<section class="colm" aria-label="${t}"><h2>${t}<span>${l.length}</span></h2><div class="list">${l.length?l.map(card).join(""):`<div class="empty">${k==="reperee"?"Colle un premier lien en haut de la page.":"Aucune fiche ici pour l'instant."}</div>`}</div></section>`;
+  }).join("");
+  const w=items.filter(d=>d.etat==="attente").length;
+  if(repo())$("#st").textContent=items.length+" annonce"+(items.length>1?"s":"")+(w?` · ${w} en attente`:"")+(token()?"":" · lecture seule");
+  if(openId&&$("#ov").classList.contains("on")&&$("#sh").dataset.mode==="fiche")detail(openId,true);
+}
+
+function detail(id,keep){
+  const d=items.find(x=>x.id===id);if(!d){closeD();return}
+  openId=id;$("#sh").dataset.mode="fiche";
+  const kv=(k,v)=>v||v===0?`<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`:"";
+  const ph=photos(d),s=num(d.coeur)||0,pm=m2(d),u=safeUrl(d.url);
+  const pf=Array.isArray(d.points)?d.points.filter(x=>typeof x==="string"):[];
+  $("#sh").innerHTML=`<div class="x"><button id="cx" aria-label="Fermer">×</button></div>
+  ${ph.length?`<div class="gw">${gallery(ph,"","gal")}</div>`:""}
+  <div class="sec" style="${ph.length?"":"padding-top:56px"}"><div class="price">${esc(fmtE(d.prix))||"Prix à venir"}</div>
+  <h3 style="margin-top:4px">${esc(d.titre||host(d.url))}</h3>
+  <div class="row">${tag("DPE",L(d.dpe),DPE)}${tag("GES",L(d.ges),GES)}${d.etat==="attente"?'<span class="pill">En attente</span>':""}${d.etat==="erreur"?'<span class="pill err">Lecture impossible</span>':""}</div>
+  ${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Voir l'annonce sur ${esc(host(u))}</a></p>`:""}</div>
+  <div class="sec"><div class="grid">
+   ${kv("Ville",d.ville)}${kv("Adresse",d.adresse)}${kv("Surface",num(d.surface)&&d.surface+" m²")}${kv("Terrain",num(d.terrain)&&d.terrain.toLocaleString("fr-FR")+" m²")}
+   ${kv("Pièces",d.pieces)}${kv("Chambres",d.chambres)}${kv("Prix au m²",pm&&pm.toLocaleString("fr-FR")+" €")}${kv("Prix précédent",num(d.prix_precedent)?fmtE(d.prix_precedent):"")}
+   ${kv("État de l'annonce",d.statut_annonce)}${kv("Honoraires",d.honoraires)}
+   ${kv("DPE",[L(d.dpe),num(d.dpe_kwh)&&d.dpe_kwh+" kWh/m²/an"].filter(Boolean).join(" · "))}${kv("GES",[L(d.ges),num(d.ges_kg)&&d.ges_kg+" kg CO₂/m²/an"].filter(Boolean).join(" · "))}
+   ${kv("Énergie estimée",d.energie_an)}${kv("Année",d.annee)}${kv("Chauffage",d.chauffage)}${kv("Taxe foncière",num(d.taxe)?fmtE(d.taxe):d.taxe)}
+   ${kv("Agence",d.agence)}${kv("Contact",d.contact)}${kv("Référence",d.ref)}${kv("Mise à jour",d.maj?new Date(d.maj).toLocaleDateString("fr-FR"):"")}
+  </div></div>
+  ${pf.length?`<div class="sec"><h3>Points clés</h3><ul>${pf.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  ${d.etat==="erreur"&&d.erreur?`<div class="sec note">${esc(d.erreur)}</div>`:""}
+  <div class="sec"><h3>Notre avis</h3>
+   <div class="row" role="group" aria-label="Coup de cœur">${[1,2,3,4,5].map(n=>`<button class="starb ${n<=s?"on":""}" data-star="${n}" aria-label="${n} sur 5">★</button>`).join("")}</div>
+   <textarea id="nt" placeholder="Nos remarques après visite, travaux à prévoir…">${esc(d.note||"")}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn ghost" id="svn">Enregistrer la note</button></div>
+  </div>
+  <div class="sec"><div class="row">
+   <select id="cs" aria-label="Colonne">${COLS.map(([k,t])=>`<option value="${k}" ${d.colonne===k?"selected":""}>${t}</option>`).join("")}</select>
+   <button class="btn ghost" id="re">Relancer l'analyse</button>
+   <button class="btn danger" id="del">Supprimer</button></div></div>`;
+  if(!keep){$("#ov").classList.add("on");$("#sh").scrollTop=0}
+}
+function openSettings(msg){
+  openId=null;$("#sh").dataset.mode="reglages";
+  $("#sh").innerHTML=`<div class="x"><button id="cx" aria-label="Fermer">×</button></div>
+  <div class="sec" style="padding-top:56px"><h3>Réglages</h3>${msg?`<p class="pill">${esc(msg)}</p>`:""}
+  <label class="note" for="rp">Dépôt GitHub (propriétaire/nom)</label><input class="field" id="rp" value="${esc(repo())}" placeholder="GenGiscard/Annonces" autocomplete="off">
+  <label class="note" for="tk" style="display:block;margin-top:12px">Jeton GitHub (gardé seulement sur cet appareil)</label><input class="field" id="tk" type="password" value="${esc(token())}" placeholder="github_pat_…" autocomplete="off">
+  <div class="row" style="margin-top:12px"><button class="btn" id="svs">Enregistrer</button><button class="btn ghost" id="rmtk">Oublier le jeton</button></div>
+  <h3 style="margin-top:20px">Créer le jeton</h3>
+  <ol><li>GitHub : Settings, Developer settings, Personal access tokens, Fine-grained tokens.</li><li>Repository access : uniquement ce dépôt.</li><li>Permissions : Contents en Read and write.</li><li>Copie le jeton ici, sur chaque appareil utilisé.</li></ol></div>`;
+  $("#ov").classList.add("on");
+}
+function closeD(){openId=null;$("#ov").classList.remove("on")}
+
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const urls=$("#u").value.trim().split(/\s+/).filter(x=>/^https?:\/\//.test(x));
+  if(!urls.length){$("#m").textContent="Ce n'est pas un lien valide.";return}
+  const ok=await mutate(list=>{
+    const neuf=urls.filter(u=>!list.some(d=>d.url===u));if(!neuf.length)return false;
+    neuf.forEach((url,k)=>list.push({id:Date.now().toString(36)+k+Math.random().toString(36).slice(2,6),url,etat:"attente",colonne:"reperee",ajoute:Date.now()}));
+  },{commit:"Nouvelle annonce",ok:urls.length>1?"Annonces ajoutées.":"Annonce ajoutée. Elle sera remplie au prochain passage.",fail:"Cette annonce est déjà dans le tableau."});
+  if(ok)$("#u").value="";
+});
+$("#so").addEventListener("change",render);
+$("#gear").addEventListener("click",()=>openSettings());
+
+const step=(wrap,dir)=>{const c=wrap&&wrap.querySelector(".car");if(!c)return;const n=c.children.length,i=Math.round(c.scrollLeft/c.clientWidth),j=(i+dir+n)%n;c.scrollTo({left:j*c.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-car]");if(!b)return;e.stopPropagation();step(b.parentElement,+b.dataset.car)},true);
+document.addEventListener("scroll",e=>{const c=e.target;if(!(c instanceof Element)||!c.classList.contains("car"))return;const t=c.parentElement.querySelector(".cnt");if(t)t.textContent=(Math.round(c.scrollLeft/c.clientWidth)+1)+" / "+c.children.length},true);
+
+$("#b").addEventListener("click",e=>{
+  const mv=e.target.closest("[data-mv]");
+  if(mv){const d=items.find(x=>x.id===mv.dataset.id);if(!d)return;const i=Math.max(0,COLS.findIndex(c=>c[0]===d.colonne));const j=Math.min(COLS.length-1,Math.max(0,i+ +mv.dataset.mv));if(j!==i)edit(d.id,{colonne:COLS[j][0]},"Déplacée dans « "+COLS[j][1]+" ».");return}
+  const o=e.target.closest("[data-open]");if(o)detail(o.dataset.open);
+});
+$("#ov").addEventListener("click",async e=>{
+  if(e.target.id==="ov"||e.target.id==="cx"){closeD();return}
+  if(e.target.id==="svs"){store.set("annonces_repo",$("#rp").value.trim());store.set("annonces_token",$("#tk").value.trim());closeD();$("#m").textContent="Réglages enregistrés.";load();return}
+  if(e.target.id==="rmtk"){store.set("annonces_token","");$("#tk").value="";render();return}
+  const d=items.find(x=>x.id===openId);if(!d)return;
+  const st=e.target.closest("[data-star]");
+  if(st){const n=+st.dataset.star;edit(d.id,{coeur:n===d.coeur?0:n});return}
+  if(e.target.id==="svn"){edit(d.id,{note:$("#nt").value},"Note enregistrée.");return}
+  if(e.target.id==="re"){edit(d.id,{etat:"attente"},"Elle sera relue au prochain passage.");return}
+  if(e.target.id==="del"){
+    if(e.target.dataset.ok){if(await mutate(list=>{const i=list.findIndex(x=>x.id===d.id);if(i<0)return false;list.splice(i,1)},{commit:"Annonce supprimée",ok:"Annonce supprimée."}))closeD()}
+    else{e.target.dataset.ok="1";e.target.textContent="Confirmer la suppression"}
+  }
+});
+$("#ov").addEventListener("change",e=>{const d=items.find(x=>x.id===openId);if(d&&e.target.id==="cs")edit(d.id,{colonne:e.target.value})});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeD();
+  if(openId&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="INPUT")step($("#sh .gw"),e.key==="ArrowLeft"?-1:1);
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)load()});
+
+render();load();
+}
+</script>
+</body>
+</html>
