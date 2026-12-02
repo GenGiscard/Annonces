@@ -140,7 +140,8 @@
    "ges": "G",
    "ges_kg": 109,
    "plus_coline": [
-    "Prix"
+    "Prix",
+    "Locaisation"
    ],
    "moins_coline": [
     "Travaux"
