@@ -94,7 +94,7 @@
     "https://www.laforet.com/glide/office6/laforet_chaumont/catalog/images/pr_p/5/2/6/0/6/8/5/4/52606854n.jpg?w=700&h=600&v=1793874810&fit=crop&q=75&fm=webp&s=19bd0b91d2cee5f041ad9cf72aa2df70"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986,
+   "maj": 1796243885827,
    "plus_mathieu": [
     "Les haies et grilles",
     "La localisation",
@@ -108,7 +108,11 @@
    ],
    "note": "",
    "note_mathieu": 17,
-   "note_coline": null
+   "note_coline": null,
+   "dpe": "G",
+   "dpe_kwh": 511,
+   "ges": "G",
+   "ges_kg": 109
   },
   {
    "id": "5gu4pzsfwc8j7jxxychg",
@@ -152,7 +156,7 @@
     "https://www.laforet.com/glide/office6/laforet_chaumont/catalog/images/pr_p/5/2/5/3/7/8/6/6/52537866m.jpg?w=700&h=600&v=1787581344&fit=crop&q=75&fm=webp&s=2fe2e90cc13d76602aa143d201d57ac8"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986,
+   "maj": 1796243885827,
    "moins_mathieu": [
     "Localisation",
     "Travaux (ascenseur)"
@@ -163,7 +167,11 @@
    ],
    "note": "",
    "note_mathieu": 15,
-   "note_coline": null
+   "note_coline": null,
+   "dpe": "E",
+   "dpe_kwh": 312,
+   "ges": "D",
+   "ges_kg": 44
   },
   {
    "id": "a74len24l2hayro906ab",
