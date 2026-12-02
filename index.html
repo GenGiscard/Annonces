@@ -63,7 +63,7 @@ button{cursor:pointer}
 .pill.err{background:light-dark(#fbdcda,#4b1f1d);color:light-dark(#9c1f17,#ffb4ae)}
 .ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.on{display:flex}
-.sheet{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:0 0 24px}
+.sheet{background:var(--bg);width:min(720px,100%);max-height:85vh;max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:18px 18px 0 0;padding:0 0 24px}
 @media(min-width:760px){.ov{align-items:center}.sheet{border-radius:18px}}
 .gw{position:relative;background:#111}
 .gal{height:auto}.gal img{aspect-ratio:4/3;height:auto}
@@ -103,7 +103,7 @@ textarea{min-height:90px}
 .pmc .p{color:#2e8b57}.pmc .m{color:#c0392b}
 .moy b{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--ink);background:light-dark(#fde6d9,#4a2c1d);padding:3px 8px;border-radius:6px}
 a{color:var(--acc);font-weight:600}
-.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:2;height:0}
+.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;z-index:3;height:0}
 .x button{width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px}
 .note{font-size:13px;color:var(--mute)}
 .sec ol{padding-left:20px;font-size:14px}
@@ -275,7 +275,7 @@ function detail(id,keep){
    <select id="cs" aria-label="Colonne">${COLS.map(([k,t])=>`<option value="${k}" ${d.colonne===k?"selected":""}>${t}</option>`).join("")}</select>
    <button class="btn ghost" id="re">Relancer l'analyse</button>
    <button class="btn danger" id="del">Supprimer</button></div></div>`;
-  if(!keep){$("#ov").classList.add("on");$("#sh").scrollTop=0}
+  if(!keep){showOv();$("#sh").scrollTop=0}
 }
 function openSettings(msg){
   openId=null;$("#sh").dataset.mode="reglages";
@@ -287,9 +287,12 @@ function openSettings(msg){
   <h3 style="margin-top:20px">Créer le jeton (2 minutes)</h3>
   <p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/settings/personal-access-tokens/new?name=Annonces+maisons&description=Tableau+des+annonces+immobilieres&target_name=GenGiscard&expires_in=365&contents=write" target="_blank" rel="noopener">Ouvrir GitHub, formulaire pré-rempli</a></p>
   <ol><li>Connecte-toi à GitHub si besoin : le nom, la durée et la permission Contents (Read and write) sont déjà remplis.</li><li>Repository access : choisis « Only select repositories », puis le dépôt Annonces.</li><li>En bas, appuie sur « Generate token », puis copie le jeton (il commence par github_pat_).</li><li>Reviens ici, colle-le dans le champ Jeton et appuie sur Enregistrer.</li><li>Pour Coline : le même jeton peut être collé sur son téléphone.</li></ol></div>`;
-  $("#ov").classList.add("on");
+  showOv();
 }
-function closeD(){openId=null;$("#ov").classList.remove("on")}
+let pushed=false;
+function showOv(){$("#ov").classList.add("on");if(!pushed){try{history.pushState({fiche:1},"");pushed=true}catch(e){}}}
+function closeD(fromPop){openId=null;$("#ov").classList.remove("on");if(pushed&&fromPop!==true){pushed=false;try{history.back()}catch(e){}}else pushed=false}
+window.addEventListener("popstate",()=>{if($("#ov").classList.contains("on"))closeD(true)});
 
 $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
