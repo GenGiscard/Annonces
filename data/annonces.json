@@ -139,7 +139,9 @@
    "dpe_kwh": 511,
    "ges": "G",
    "ges_kg": 109,
-   "plus_coline": [],
+   "plus_coline": [
+    "Prix"
+   ],
    "moins_coline": [
     "Travaux"
    ]
