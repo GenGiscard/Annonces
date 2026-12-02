@@ -139,7 +139,10 @@
    "dpe_kwh": 511,
    "ges": "G",
    "ges_kg": 109,
-   "plus_coline": []
+   "plus_coline": [],
+   "moins_coline": [
+    "Travaux"
+   ]
   },
   {
    "id": "5gu4pzsfwc8j7jxxychg",
