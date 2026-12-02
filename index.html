@@ -284,8 +284,9 @@ function openSettings(msg){
   <label class="note" for="rp">Dépôt GitHub (propriétaire/nom)</label><input class="field" id="rp" value="${esc(repo())}" placeholder="GenGiscard/Annonces" autocomplete="off">
   <label class="note" for="tk" style="display:block;margin-top:12px">Jeton GitHub (gardé seulement sur cet appareil)</label><input class="field" id="tk" type="password" value="${esc(token())}" placeholder="github_pat_…" autocomplete="off">
   <div class="row" style="margin-top:12px"><button class="btn" id="svs">Enregistrer</button><button class="btn ghost" id="rmtk">Oublier le jeton</button></div>
-  <h3 style="margin-top:20px">Créer le jeton</h3>
-  <ol><li>GitHub : Settings, Developer settings, Personal access tokens, Fine-grained tokens.</li><li>Repository access : uniquement ce dépôt.</li><li>Permissions : Contents en Read and write.</li><li>Copie le jeton ici, sur chaque appareil utilisé.</li></ol></div>`;
+  <h3 style="margin-top:20px">Créer le jeton (2 minutes)</h3>
+  <p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/settings/personal-access-tokens/new?name=Annonces+maisons&description=Tableau+des+annonces+immobilieres&target_name=GenGiscard&expires_in=365&contents=write" target="_blank" rel="noopener">Ouvrir GitHub, formulaire pré-rempli</a></p>
+  <ol><li>Connecte-toi à GitHub si besoin : le nom, la durée et la permission Contents (Read and write) sont déjà remplis.</li><li>Repository access : choisis « Only select repositories », puis le dépôt Annonces.</li><li>En bas, appuie sur « Generate token », puis copie le jeton (il commence par github_pat_).</li><li>Reviens ici, colle-le dans le champ Jeton et appuie sur Enregistrer.</li><li>Pour Coline : le même jeton peut être collé sur son téléphone.</li></ol></div>`;
   $("#ov").classList.add("on");
 }
 function closeD(){openId=null;$("#ov").classList.remove("on")}
@@ -314,7 +315,12 @@ $("#b").addEventListener("click",e=>{
 });
 $("#ov").addEventListener("click",async e=>{
   if(e.target.id==="ov"||e.target.id==="cx"){closeD();return}
-  if(e.target.id==="svs"){store.set("annonces_repo",$("#rp").value.trim());store.set("annonces_token",$("#tk").value.trim());closeD();$("#m").textContent="Réglages enregistrés.";load();return}
+  if(e.target.id==="svs"){const tk=$("#tk").value.trim(),rp=$("#rp").value.trim();store.set("annonces_repo",rp);
+    if(tk){e.target.disabled=true;e.target.textContent="Vérification…";try{const r=await fetch("https://api.github.com/repos/"+(rp||repo()),{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+tk},cache:"no-store"});const j=r.ok?await r.json():null;
+      if(!r.ok){e.target.disabled=false;e.target.textContent="Enregistrer";openSettings(r.status===401?"Jeton refusé par GitHub : vérifie qu'il est complet.":"Ce jeton n'a pas accès au dépôt "+(rp||repo())+".");$("#tk").value=tk;return}
+      if(!(j.permissions&&j.permissions.push)){e.target.disabled=false;e.target.textContent="Enregistrer";openSettings("Le jeton peut lire mais pas écrire : mets Contents en Read and write.");$("#tk").value=tk;return}
+    }catch(err){}}
+    store.set("annonces_token",tk);closeD();$("#m").textContent=tk?"Jeton validé : tu peux modifier le tableau.":"Réglages enregistrés.";load();return}
   if(e.target.id==="rmtk"){store.set("annonces_token","");$("#tk").value="";render();return}
   const d=items.find(x=>x.id===openId);if(!d)return;
   const ad=e.target.closest("[data-add]");
