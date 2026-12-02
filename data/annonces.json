@@ -137,7 +137,10 @@
    "dpe": "G",
    "dpe_kwh": 511,
    "ges": "G",
-   "ges_kg": 109
+   "ges_kg": 109,
+   "plus_coline": [
+    "E"
+   ]
   },
   {
    "id": "5gu4pzsfwc8j7jxxychg",
