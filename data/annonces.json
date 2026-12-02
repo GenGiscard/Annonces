@@ -208,7 +208,10 @@
    "dpe": "E",
    "dpe_kwh": 312,
    "ges": "D",
-   "ges_kg": 44
+   "ges_kg": 44,
+   "moins_coline": [
+    "Ascenseur"
+   ]
   },
   {
    "id": "a74len24l2hayro906ab",
