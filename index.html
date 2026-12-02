@@ -33,10 +33,11 @@ button{cursor:pointer}
 .colm h2{font:700 20px/1.1 "Barlow Condensed",sans-serif;margin:4px 4px 0;display:flex;justify-content:space-between}
 .colm h2 span{color:var(--mute);font-weight:600}
 .list{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.list>*{flex-shrink:0}
 .empty{font-size:13px;color:var(--mute);padding:8px 4px}
 .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #0002;border:1px solid var(--line);text-align:left;padding:0;width:100%}
 .open{border:0;box-shadow:none;border-radius:0;background:transparent}
-.ph{position:relative;aspect-ratio:16/10;background:light-dark(#d9d4c9,#323a44);display:block}
+.ph{position:relative;aspect-ratio:4/3;background:light-dark(#d9d4c9,#323a44);display:block}
 .ph svg.h{width:100%;height:100%;display:block}
 .car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer}
 .car::-webkit-scrollbar{display:none}
