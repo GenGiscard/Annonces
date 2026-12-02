@@ -414,7 +414,7 @@
    "ajoute": 1796238529335,
    "colonne": "reperee",
    "etat": "pret",
-   "maj": 1796240847722,
+   "maj": 1796244461081,
    "titre": "Maison familiale 7 pièces, 174 m² à moderniser",
    "prix": 162500,
    "ville": "Saint-Dizier (52100)",
@@ -459,7 +459,9 @@
    ],
    "note": "",
    "note_mathieu": 16,
-   "note_coline": null
+   "note_coline": null,
+   "dpe": "D",
+   "ges": "B"
   },
   {
    "id": "cowudmvr1g13o2mry513",
