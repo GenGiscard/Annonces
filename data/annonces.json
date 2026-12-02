@@ -232,7 +232,10 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/41/7a/1a/417a1a691f4aedac3f2048d7382f91de2dc8421f.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986
+   "maj": 1796238779986,
+   "note": "",
+   "note_mathieu": 12,
+   "note_coline": null
   },
   {
    "id": "qngugi302lz6cjxre2uy",
