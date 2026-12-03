@@ -709,9 +709,54 @@
   {
    "id": "mx7nxxnq07efg",
    "url": "https://www.leboncoin.fr/ad/ventes_immobilieres/3183394258",
-   "etat": "attente",
+   "etat": "pret",
    "colonne": "reperee",
-   "ajoute": 1796308904870
+   "ajoute": 1796308904870,
+   "titre": "Maison 7 pièces, 208 m², grand terrain",
+   "prix": 119000,
+   "honoraires": "À la charge du vendeur",
+   "ville": "Saint-Dizier (52100)",
+   "adresse": "Quartier Marnaval",
+   "surface": 208,
+   "terrain": 1522,
+   "pieces": 7,
+   "dpe": "C",
+   "energie_an": "2 430 à 3 380 €/an",
+   "agence": "IAD France",
+   "contact": "Emilie Jucquin",
+   "ref": "2001856",
+   "points": [
+    "Maison mitoyenne d'un côté, environnement calme",
+    "Habitation principale rénovée, annoncée en bon état",
+    "Pièce de vie de plus de 70 m² avec cuisine ouverte",
+    "Vastes annexes et terrain de 1 522 m²",
+    "Prix déjà baissé, frais de notaire estimés à 9 520 €",
+    "Description évoque Villiers-aux-Bois : adresse à vérifier"
+   ],
+   "photos_src": [
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/66/91/8b/66918b1522826b55363293fe9ea613f2e516382a.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/2f/e0/ae/2fe0ae200d6b12e9735895aeb89a2aa0a9579c24.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/f1/a0/b9/f1a0b9e3b97b520ebf43d990c647b4ac37f69e27.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/72/6e/6c/726e6c2649def4f1bd400372d9bcfb9a8d3f134b.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/74/09/72/740972821d89b83d62434852b1b346679a38fbdb.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/65/30/43/6530439e85b239aaf00806bfdef463cad3b7d04c.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/20/a5/34/20a534e2b5b48c45a0ff6750e0c705fd3d2f54f5.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/c1/e7/b1/c1e7b190354cb8aec3aef0c13129128a11e69c97.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/17/7a/51/177a51b77db7e839ae714148019ef075f5394cba.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/e1/c4/fd/e1c4fd5c0eec523126fbebffe2e6f2047b702174.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/1f/7e/ed/1f7eed44cb2022c72278c7f50b9367910fa0cfa0.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/e1/bc/3b/e1bc3b23f3b1b8009ef4a063bb7fe3b338533c6e.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/38/07/18/3807183be2189c5a19a0169f103e5d2e7048b074.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/71/71/18/7171184fe8d4702af2c859cf77a8a32c2794ce1f.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/7d/25/84/7d258477ceac872e1fe1df5259922707d95de1fd.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/8b/73/02/8b7302c27548ccc6d30feb487621db08f95d5e67.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/14/07/4b/14074b5c385067b526c19b7d0254f50a9b3270b1.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/90/e2/e1/90e2e17dc5af35d6a492e6831b56ff1cdfb48bef.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/45/eb/2b/45eb2b190949421965e48e21253f2926598c1683.jpg?rule=ad-large",
+    "https://img.leboncoin.fr/api/v1/lbcpb1/images/b3/7d/95/b37d958cd1c8383bbc300409a6016cf2cd3a615c.jpg?rule=ad-large"
+   ],
+   "statut_annonce": "En ligne",
+   "maj": 1796310386202
   }
  ]
 }
