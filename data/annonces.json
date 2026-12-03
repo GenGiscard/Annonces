@@ -47,7 +47,7 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/bc/a2/3f/bca23fa3af7d1ce36f1712e1e8b34ee3876e1e6a.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796237400000,
+   "maj": 1796313099719,
    "plus_mathieu": [
     "Le cachet"
    ],
@@ -72,7 +72,8 @@
     "Surface",
     "Revêtements",
     "3 chambres"
-   ]
+   ],
+   "ges": "E"
   },
   {
    "id": "3kmq1lqno5r6wrgdea0v",
@@ -264,7 +265,7 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/83/49/be/8349be26c6dd02043b309f0c608b7ffba96776b9.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986,
+   "maj": 1796313099719,
    "plus_mathieu": [
     "Surface",
     "Prix",
@@ -285,7 +286,8 @@
     "2 salle de bains",
     "5 chambres",
     "Jardin"
-   ]
+   ],
+   "ges": "D"
   },
   {
    "id": "k1m6yuiufieu5pwuh9aq",
@@ -335,7 +337,7 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/41/7a/1a/417a1a691f4aedac3f2048d7382f91de2dc8421f.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986,
+   "maj": 1796313099719,
    "note": "",
    "note_mathieu": 12,
    "note_coline": 15,
@@ -358,7 +360,8 @@
     "Revêtements",
     "Cuisine",
     "Chauffage (voir aides avec DPE)"
-   ]
+   ],
+   "ges": "F"
   },
   {
    "id": "qngugi302lz6cjxre2uy",
@@ -404,7 +407,7 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/b0/92/ef/b092efda188b1aa68a6547a79d207dde6b7545a7.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796238779986,
+   "maj": 1796313099719,
    "moins_mathieu": [
     "La montagne de travaux",
     "Le prix",
@@ -426,7 +429,8 @@
     "Cuisine",
     "Revêtements",
     "Trop chère"
-   ]
+   ],
+   "ges": "D"
   },
   {
    "id": "2h3xrynw7zdb0yfk6ra6",
@@ -688,9 +692,51 @@
   {
    "id": "mx7normw0jc0p",
    "url": "https://www.optimhome.com/fr/immobilier/vente/maison/saint-dizier/pavillon-individuel-de-plain-pied-3-chambres-garage/449120",
-   "etat": "attente",
+   "etat": "pret",
    "colonne": "reperee",
-   "ajoute": 1796308477160
+   "ajoute": 1796308477160,
+   "titre": "Pavillon de plain-pied, 3 chambres, garage",
+   "prix": 186000,
+   "honoraires": "À la charge du vendeur",
+   "ville": "Saint-Dizier (52100)",
+   "adresse": "Secteur résidentiel calme",
+   "surface": 96,
+   "terrain": 442,
+   "pieces": 5,
+   "chambres": 3,
+   "dpe": "D",
+   "dpe_kwh": 183,
+   "ges": "C",
+   "ges_kg": 26,
+   "energie_an": "1 650 à 2 300 €/an",
+   "chauffage": "Poêle",
+   "taxe": 1300,
+   "agence": "Optimhome",
+   "contact": "François Debray",
+   "ref": "830 037 385 353",
+   "points": [
+    "Pavillon individuel, aucune mitoyenneté",
+    "Entièrement de plain-pied",
+    "Vaste pièce de vie ouverte et lumineuse",
+    "3 chambres, garage, terrasse et jardin",
+    "Terrain de 442 m²"
+   ],
+   "photos_src": [
+    "https://durtepqo099rl.cloudfront.net/P2673/rtEmEDl2qZ/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_0_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/Vo4FpL2Ikk/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_1_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/g5FAjXXCza/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_2_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/13Gu3epAra/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_3_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/HUyEM3hIMd/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_4_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/o8D3euaAoV/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_5_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/9I25TxAMuD/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_6_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/ymgZYrQpZj/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_7_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/JKfgepjPP9/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_8_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/mGgA66Xrqr/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_9_large.webp",
+    "https://durtepqo099rl.cloudfront.net/P2673/tYwVShVKfd/PAVILLON_INDIVIDUEL_DE_PLAIN_PIED_3_CHAMBRES_GARAGE_10_large.webp"
+   ],
+   "statut_annonce": "En ligne",
+   "source": "navigateur",
+   "maj": 1796313099719
   },
   {
    "id": "mx7nts0l0gat1",
@@ -735,7 +781,8 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/d5/20/10/d520100ee16aafe189e0e0571feedc270922e6bf.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796311181251
+   "maj": 1796313099719,
+   "ges": "D"
   },
   {
    "id": "mx7nvo970ayel",
@@ -775,7 +822,8 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/3c/63/45/3c6345feeaefadee5e2f86b503b72ad1c80f96c0.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796311181251
+   "maj": 1796313099719,
+   "ges": "C"
   },
   {
    "id": "mx7nxxnq07efg",
@@ -827,7 +875,8 @@
     "https://img.leboncoin.fr/api/v1/lbcpb1/images/b3/7d/95/b37d958cd1c8383bbc300409a6016cf2cd3a615c.jpg?rule=ad-large"
    ],
    "statut_annonce": "En ligne",
-   "maj": 1796310386202
+   "maj": 1796313099719,
+   "ges": "C"
   }
  ]
 }
